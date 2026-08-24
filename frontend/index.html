@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniChain Farmer-Bank Ledger</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Hyperledger Fabric Demo</p>
+          <h1>MiniChain Farmer Exporter & Bank</h1>
+        </div>
+        <div class="status-pill">Ledger Status: Active</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel farmer-panel">
+          <h2>Farmer / Exporter Dashboard</h2>
+
+          <form id="shipmentForm" class="shipment-form">
+            <div class="field-row">
+              <label>
+                Shipment ID
+                <input type="text" id="shipmentId" placeholder="shipment-003" required />
+              </label>
+              <label>
+                Farmer Name
+                <input type="text" id="farmerName" placeholder="Amina Farms" required />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                Exporter Name
+                <input type="text" id="exporterName" placeholder="GreenExport Ltd" required />
+              </label>
+              <label>
+                Destination
+                <input type="text" id="destination" placeholder="Dubai" required />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                Crop Type
+                <input type="text" id="cropType" placeholder="Coffee" required />
+              </label>
+              <label>
+                Quantity (kg)
+                <input type="number" id="quantityKg" min="1" placeholder="500" required />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label>
+                Value (USD)
+                <input type="number" id="valueUSD" min="1" step="0.01" placeholder="2400" required />
+              </label>
+            </div>
+
+            <button type="submit" class="primary-btn">Create Shipment</button>
+          </form>
+        </section>
+
+        <section class="panel bank-panel">
+          <h2>Bank Review Dashboard</h2>
+
+          <div class="bank-tools">
+            <label>
+              Shipment ID to review
+              <input type="text" id="reviewId" placeholder="shipment-001" />
+            </label>
+            <div class="bank-actions">
+              <button class="approve-btn" id="approveBtn">Approve</button>
+              <button class="reject-btn" id="rejectBtn">Reject</button>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <p>Shipment snapshot</p>
+            <div id="reviewSummary">Select a shipment from the table to review it.</div>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel ledger-panel">
+        <div class="panel-header">
+          <h2>Blockchain Ledger</h2>
+          <button class="secondary-btn" id="refreshBtn">Refresh Ledger</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Farmer</th>
+              <th>Exporter</th>
+              <th>Destination</th>
+              <th>Crop</th>
+              <th>Qty</th>
+              <th>Value</th>
+              <th>Status</th>
+              <th>Bank</th>
+            </tr>
+          </thead>
+          <tbody id="shipmentTableBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

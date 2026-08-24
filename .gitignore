@@ -1,12 +1,34 @@
-version: "3.8"
+# Docker artifacts
+channel-artifacts/
+organizations/
+*.block
+*.tx
 
-services:
+# Go build
+chaincode/farmerbank/farmerbank
+backend/minichain-api
+backend/minichain
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
 
- farmer-ca:
-  image:hyperledger/fabric-ca:1.5
-  container_name: farmer-ca
-  ports:
-   - "7054:7054"
-   environment:
-    - FABRIC_CA_HOME=/etc/hyperledger/fabric-ca-server
-    
+# Node / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env.local
+frontend/.env.*.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnp
+frontend/.pnp.js
+
+# OS files
+.DS_Store
+Thumbs.db
+.env
+.env.local
